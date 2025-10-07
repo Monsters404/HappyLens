@@ -1,0 +1,856 @@
+:root {
+  --pink: #ffb6d5;
+  --deep-pink: #ff89b6;
+  --blue: #cfeaff;
+  --matcha: #b7d7a8;       
+  --green-deep: #2e6b2e;   
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: "Poppins", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- START SCREEN ---------- */
+#start-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--pink);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s ease;
+  z-index: 10;
+}
+
+#start-screen h1 {
+  font-size: 48px;
+  font-weight: 700;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+  margin: 50px 0; /* ubah dari margin-bottom besar jadi jarak antar teks rapat */
+}
+
+/* tambahkan jarak kecil antara dua baris */
+#start-screen h1:first-child {
+  margin-bottom: -40px; /* supaya "Hallo Elvira!" lebih dekat ke bawah */
+}
+
+
+.start-button {
+  background: white;
+  color: var(--deep-pink);
+  border: none;
+  padding: 12px 28px;
+  font-size: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 100, 150, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.start-button:hover { transform: scale(1.05); }
+
+/* ---------- SECOND SCREEN ---------- */
+#second-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 1s ease;
+}
+
+/* Teks di tampilan kedua */
+#second-screen .title {
+  text-align: center;
+  font-size: 48px;
+  color: #ff69b4; /* 💖 warna pink agar love-love terlihat di biru muda */
+  font-weight: 800;
+  margin-top: 80px;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ---------- 3D CAROUSEL ---------- */
+.carousel-container {
+  perspective: 1200px;
+  width: 100%;
+  height: 360px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  position: relative;
+}
+
+#selected-game {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  transform: translate(-50%, -50%);
+  transition: all 0.4s ease;
+  z-index: 10;
+}
+
+.play-btn {
+  background-color: #ff7eb9;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-size: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(255, 126, 185, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.play-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 15px rgba(255, 126, 185, 0.6);
+}
+
+.play-btn:active { transform: scale(0.95); }
+
+.carousel-3d {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+}
+
+.game-card {
+  position: absolute;
+  width: 160px;
+  height: 180px;
+  background: white;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #355f8a;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.8s ease, filter 0.5s ease;
+}
+
+.game-card span {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.game-card.active {
+  transform: translateZ(200px) scale(1.2);
+  z-index: 5;
+}
+
+.game-card.inactive {
+  filter: blur(2px) brightness(0.9);
+}
+
+/* ---------- SELECTED PANEL ---------- */
+#selected-game {
+  text-align: center;
+  margin-top: 50px;
+  transition: opacity 0.6s ease;
+}
+
+#selected-game h3 {
+  font-size: 22px;
+  color: #355f8a;
+  margin-bottom: 10px;
+}
+
+.play-btn, .back-btn {
+  background: var(--deep-pink);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 6px;
+  transition: background 0.3s;
+}
+
+.play-btn:hover, .back-btn:hover {
+  background: #ff6ca5;
+}
+
+/* ---------- POP-UP CHARACTER ---------- */
+#popup-character {
+  position: absolute;
+  bottom: -40px; /* lebih dekat biar ga jauh naiknya */
+  left: 20px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px); /* jarak naiknya dikurangi */
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out, bottom 0.15s ease-out;
+}
+
+#popup-character.show {
+  bottom: 20px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+
+.char-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.chat-box {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  max-width: 260px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-size: 14px;
+  color: #3b4a59;
+}
+
+.next-button {
+  margin-top: 10px;
+  background: var(--deep-pink);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  float: right;
+  transition: background 0.3s;
+}
+
+.next-button:hover {
+  background: #ff6ca5;
+}
+
+.hidden { opacity: 0; pointer-events: none; }
+.show { opacity: 1; pointer-events: auto; }
+
+/* ---------- ANIMASI LOVE SAMPAI SETENGAH LAYAR ---------- */
+.floating-love {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUpHalf linear forwards;
+  z-index: 9999;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.9;
+}
+
+/* Naik ke setengah layar (50vh) dan memudar perlahan */
+@keyframes floatUpHalf {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-40vh) scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-50vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- GAME ICON DI POJOK KANAN BAWAH ---------- */
+.game-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: white;
+  color: var(--deep-pink);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  padding: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.game-icon i {
+  font-size: 28px;
+}
+
+.game-icon:hover {
+  transform: scale(1.1);
+  background: var(--deep-pink);
+  color: white;
+  box-shadow: 0 6px 16px rgba(255, 100, 150, 0.4);
+  cursor: pointer;
+}
+
+:root {
+  --pink: #ffb6d5;
+  --deep-pink: #ff89b6;
+  --blue: #cfeaff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: "Poppins", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- HOME ICON DI ATAS GAME ICON ---------- */
+.home-icon {
+  position: fixed;
+  bottom: 90px; /* 🟢 sedikit di atas ikon game */
+  right: 20px;
+  z-index: 1000;
+  background: white;
+  color: var(--deep-pink);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  padding: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.home-icon i {
+  font-size: 26px;
+}
+
+.home-icon:hover {
+  transform: scale(1.1);
+  background: var(--deep-pink);
+  color: white;
+  box-shadow: 0 6px 16px rgba(255, 100, 150, 0.4);
+  cursor: pointer;
+}
+
+
+/* ---------------- HALAMAN KETIGA (MATCHA) ---------------- */
+#third-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--matcha);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 80px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+  z-index: 25;
+}
+#third-screen.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+#second-screen.hidden {
+  display: none;
+}
+
+#third-screen .title {
+  color: #2e6b2e;
+  font-size: 44px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Pop-up karakter di kiri bawah */
+#third-popup {
+  position: absolute;
+  bottom: -80px; /* mulai dari bawah layar */
+  left: 20px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none; /* biar ga bisa diklik dulu */
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease, bottom 0.8s ease;
+}
+
+#third-popup.show {
+  bottom: 20px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+#third-popup .char-img {
+  width: 100px;
+  border-radius: 50%;
+  border: 3px solid white;
+}
+
+#third-popup .chat-box {
+  background: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  max-width: 240px;
+}
+
+#third-popup .chat-box p {
+  color: #2e6b2e;
+  font-size: 16px;
+}
+
+#third-popup .next-button {
+  background: #2e6b2e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+#third-popup .next-button:hover {
+  background: #3d8541;
+}
+
+/* Ikon foto kanan bawah */
+.photo-icon {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  color: #2e6b2e;
+  border-radius: 50%;
+  padding: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.photo-icon i {
+  font-size: 26px;
+}
+
+.photo-icon:hover {
+  transform: scale(1.1);
+  background: #2e6b2e;
+  color: white;
+  cursor: pointer;
+}
+
+/* 📩 MESSAGE ICON */
+.message-icon {
+  position: fixed;
+  bottom: 90px; /* sedikit di atas ikon camera */
+  right: 20px;
+  z-index: 1000;
+  background: white;
+  color: var(--deep-pink);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  padding: 14px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.message-icon i {
+  font-size: 26px;
+}
+
+.message-icon:hover {
+  transform: scale(1.1);
+  background: var(--deep-pink);
+  color: white;
+  cursor: pointer;
+}
+
+/* 📩 MESSAGE ICON */
+.message-icon {
+  position: fixed;
+  bottom: 90px; /* sedikit di atas ikon camera */
+  right: 20px;
+  z-index: 1000;
+  background: white;
+  color: #2e6b2e; /* 🟢 ubah ke warna hijau matcha agar sama dengan ikon kamera */
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  padding: 14px;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.message-icon i {
+  font-size: 26px;
+}
+
+.message-icon:hover {
+  transform: scale(1.1);
+  background: #2e6b2e; /* 🟢 warna hijau saat hover */
+  color: white;
+  cursor: pointer;
+}
+
+/* 💬 POPUP PESAN */
+#message-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 2000;
+}
+
+#message-popup.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.message-box {
+  background: white;
+  border-radius: 20px;
+  padding: 30px 40px;
+  width: 80%;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: fadeInUp 0.4s ease;
+}
+
+.message-box h3 {
+  color: #2e6b2e; /* 🟢 ganti jadi warna hijau matcha juga */
+  margin-bottom: 10px;
+}
+
+.message-box p {
+  color: #555;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #2e6b2e; /* 🟢 saat hover juga hijau matcha */
+}
+
+/* Animasi muncul lembut */
+@keyframes fadeInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 💚 THIRD SCREEN — MATCHA WORLD (FIXED LAYOUT 3 GAME CARDS) */
+#third-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--matcha);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 80px;
+  opacity: 0;
+  transition: opacity 1s ease;
+  z-index: 25;
+}
+#third-screen.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Judul halaman */
+#third-screen .title {
+  color: var(--green-deep);
+  font-size: 44px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Container untuk 3 game */
+.games-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  justify-content: center;
+  align-items: stretch;
+  width: 90%;
+  max-width: 900px;
+}
+
+/* Card game */
+.game-card-matcha {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  padding: 24px 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.game-card-matcha:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.game-icon-preview {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.game-card-matcha h3 {
+  color: var(--green-deep);
+  margin-bottom: 8px;
+}
+
+.game-card-matcha p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+/* Tombol main */
+.play-btn-matcha {
+  background: var(--green-deep);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.play-btn-matcha:hover {
+  background: #3d8541;
+  transform: scale(1.05);
+}
+
+/* 📸 Gaya foto di kartu */
+.card-photo {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Biar teksnya di bawah foto */
+.game-card span {
+  display: block;
+  font-size: 1.1em;
+  color: #2b2b2b;
+  margin-top: 5px;
+}
+/* 🎠 Perbaikan Carousel Foto */
+.carousel-container {
+  perspective: 1200px;
+  width: 100%;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  position: relative;
+}
+
+/* Carousel utama */
+.carousel-3d {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  transform-style: preserve-3d;
+  transition: transform 2s cubic-bezier(0.42, 0, 0.58, 1); /* 🔥 rotasi smooth */
+  will-change: transform; /* cegah blur */
+}
+
+/* Kartu foto */
+.game-card {
+  position: absolute;
+  width: 180px;
+  height: 200px;
+  background: white;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 1s ease, filter 0.5s ease, box-shadow 0.4s ease;
+  backface-visibility: hidden; /* ❌ Hilangkan blur saat rotasi */
+  overflow: hidden;
+}
+
+.game-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: transform 0.8s ease;
+}
+
+.game-card:hover img {
+  transform: scale(1.05);
+}
+
+/* 🔘 Kontrol Play/Pause di bawah carousel */
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* Tombolnya lebih estetik */
+.control-btn {
+  background: linear-gradient(135deg, #ff8fc0, #ff6fa5);
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(255, 100, 150, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+.control-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 18px rgba(255, 100, 150, 0.45);
+  background: linear-gradient(135deg, #ff6fa5, #ff8fc0);
+}
+
+.control-btn:active {
+  transform: scale(0.96);
+}
+
+/* 🔘 Ikon di tombol */
+.control-btn i {
+  margin-right: 8px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+/* 🎠 Area carousel */
+.carousel-container {
+  perspective: 1200px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin-top: 20px;
+}
+
+/* naik turunkan kartu */
+.carousel-3d {
+  position: relative;
+  width: 180px;
+  height: 160px;
+  transform-style: preserve-3d;
+  animation: spin 30s linear infinite;
+  animation-play-state: paused; /* 🎯 Default diam dulu */
+}
+
+/* Saat tombol play ditekan, JS akan hapus class 'paused' */
+.carousel-3d {
+  animation: spin 30s linear infinite;
+  animation-play-state: paused; /* awalnya berhenti */
+}
+
+/* Saat class 'playing' ditambahkan, baru muter */
+.carousel-3d.playing {
+  animation-play-state: running;
+}
+
+
+/* Setiap kartu foto */
+.game-card {
+  position: absolute;
+  width: 180px;
+  height: 160px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform-style: preserve-3d;
+}
+
+.game-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  backface-visibility: hidden; /* ❗ Anti blur */
+  filter: none !important;
+}
+
+/* Animasi rotasi */
+@keyframes spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* Tombol kontrol di bawah carousel */
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 80px;
+}
+
+.control-btn {
+  background: linear-gradient(135deg, #ff7fa8, #ff5896);
+  color: white;
+  border: none;
+  padding: 10px 26px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(255, 100, 150, 0.35);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.control-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 18px rgba(255, 100, 150, 0.45);
+}
+
